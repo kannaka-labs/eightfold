@@ -1,6 +1,6 @@
 # The Eightfold: one voyage, five languages.
 #
-#   make voyage   plan the course, fly it, report, anchor it, grow the hull, prove the brain
+#   make voyage   plan the course, fly it, report, measure its mind, anchor it, grow the hull, prove the brain
 #   make test     every part's own tests
 #
 # Each step prints what it did; the first one that fails stops the voyage.
@@ -8,9 +8,9 @@
 PY ?= python
 BUILD := build
 
-.PHONY: voyage plan fly report charter hull test test-flight test-navigator test-charter brain clean
+.PHONY: voyage plan fly report mind charter hull test test-flight test-navigator test-charter brain clean
 
-voyage: plan fly report charter hull brain
+voyage: plan fly report mind charter hull brain
 	@echo "voyage: complete"
 
 plan:
@@ -18,10 +18,13 @@ plan:
 	$(PY) navigator/plan.py --out $(BUILD)/waypoints.txt
 
 fly:
-	cargo run --release -q --manifest-path flight/Cargo.toml -- $(BUILD)/waypoints.txt $(BUILD)/flightlog.csv
+	cargo run --release -q --manifest-path flight/Cargo.toml -- $(BUILD)/waypoints.txt $(BUILD)/flightlog.csv $(BUILD)/nerves.csv
 
 report:
 	$(PY) navigator/report.py $(BUILD)/flightlog.csv
+
+mind:
+	$(PY) navigator/mind.py $(BUILD)/nerves.csv
 
 charter:
 	cd charter && VOYAGE_HASH=$$(cat ../$(BUILD)/voyage.hash) forge test --match-test Anchors -vv

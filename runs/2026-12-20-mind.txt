@@ -1,0 +1,22 @@
+The Eightfold on a Space Child build machine, 2026-12-20: make && make test
+First voyage with the mind measured (navigator/mind.py). Same Phi and same nerves seal as on a Windows desktop.
+
+http 200 exit=0 ended=done 175185ms
+
+council: arm votes 0.98 0.95 0.60 0.39 0.14 0.04 0.18 0.54
+council: course 30.8 degrees, beacon at (70, 42)
+plan: 3 waypoints around 46 asteroids to (42.0, 25.2)
+flight: 3 waypoints, arrived after 22.5 s at (41.4, 24.9), 60.3 units of ink
+report: 48.7 m in 22.5 s, 60.3 units of ink, ended 0.67 m from the rendezvous
+report: no asteroid touched
+report: log sealed 0x2628e4a6782b3b15ac1117da6c2a361a2931de1c12018e8511d741f2f760fddc
+mind: Phi 0.731 over 450 steps; weakest split brain+arm2+arm3+arm6+arm7 | arm0+arm1+arm4+arm5
+mind: least integrated at t=2.0 s (Phi 0.000); nerves sealed 0xcc1a9c82a47e3040be8a67eece12d360108934e06b0d6c6280330d184cdc0c45
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 29.09ms (6.36ms CPU time)
+voyage: complete
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+10 passed in 1.37s
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 19.09ms (9.22ms CPU time)
+test: every part passed

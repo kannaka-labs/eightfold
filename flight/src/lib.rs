@@ -196,8 +196,14 @@ pub struct Sample {
     pub effort: [f64; ARMS],
 }
 
+/// One physics step of the ship's nervous system: what the brain (the
+/// autopilot) asked for as a turn, scaled to -1..1, then each arm's effort.
+pub type Nerves = [f64; ARMS + 1];
+
 pub struct Voyage {
     pub samples: Vec<Sample>,
+    /// Every step's nerves, 20 a second, for navigator/mind.py.
+    pub nerves: Vec<Nerves>,
     pub arrived: bool,
     pub time: f64,
     pub ship: Ship,
@@ -211,12 +217,17 @@ pub fn fly(body: &Body, start: Vec2, waypoints: &[Vec2], near: f64, max_time: f6
     let mut leg = 0;
     let mut t = 0.0;
     let mut samples = Vec::new();
+    let mut nerves = Vec::new();
     let mut n = 0u64;
     while leg < waypoints.len() && t < max_time {
         let last = leg + 1 == waypoints.len();
         let target = waypoints[leg];
         let (push, turn) = autopilot(body, &ship, target);
         let effort = share(body, push, turn);
+        let mut step = [0.0; ARMS + 1];
+        step[0] = turn / 60.0;
+        step[1..].copy_from_slice(&effort);
+        nerves.push(step);
         if n % 10 == 0 {
             samples.push(Sample { t, ship, leg, effort });
         }
@@ -229,7 +240,7 @@ pub fn fly(body: &Body, start: Vec2, waypoints: &[Vec2], near: f64, max_time: f6
         }
     }
     samples.push(Sample { t, ship, leg, effort: [0.0; ARMS] });
-    Voyage { samples, arrived: leg == waypoints.len(), time: t, ship }
+    Voyage { samples, nerves, arrived: leg == waypoints.len(), time: t, ship }
 }
 
 #[cfg(test)]

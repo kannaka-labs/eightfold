@@ -1,9 +1,11 @@
 //! Flies the Eightfold through a list of waypoints and writes its log.
 //!
-//!   eightfold-flight <waypoints.txt> <flightlog.csv>
+//!   eightfold-flight <waypoints.txt> <flightlog.csv> [nerves.csv]
 //!
 //! waypoints.txt has one "x y" pair per line (metres); lines starting with
-//! # are notes. The log has one row every half second of flight.
+//! # are notes. The log has one row every half second of flight. nerves.csv,
+//! if asked for, has every physics step: the brain's turn and each arm's
+//! effort (navigator/mind.py reads it).
 
 use eightfold_flight::{fly, Vec2, ARMS, EIGHTFOLD};
 use std::fmt::Write as _;
@@ -11,8 +13,8 @@ use std::{env, fs, process};
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    if args.len() != 3 {
-        eprintln!("usage: eightfold-flight <waypoints.txt> <flightlog.csv>");
+    if args.len() != 3 && args.len() != 4 {
+        eprintln!("usage: eightfold-flight <waypoints.txt> <flightlog.csv> [nerves.csv]");
         process::exit(2);
     }
     let text = fs::read_to_string(&args[1]).unwrap_or_else(|e| {
@@ -56,6 +58,23 @@ fn main() {
         eprintln!("cannot write {}: {e}", args[2]);
         process::exit(2);
     });
+
+    if let Some(path) = args.get(3) {
+        let mut out = String::from("brain");
+        for i in 0..ARMS {
+            write!(out, ",arm{i}").unwrap();
+        }
+        out.push('\n');
+        for step in &voyage.nerves {
+            let row: Vec<String> = step.iter().map(|v| format!("{v:.5}")).collect();
+            out.push_str(&row.join(","));
+            out.push('\n');
+        }
+        fs::write(path, out).unwrap_or_else(|e| {
+            eprintln!("cannot write {path}: {e}");
+            process::exit(2);
+        });
+    }
 
     let end = voyage.ship;
     println!(
