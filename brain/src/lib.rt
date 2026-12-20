@@ -1,0 +1,34 @@
+//! The Eightfold's reflexes, with proofs.
+//!
+//! These are the few rules the ship must never break, whatever the
+//! autopilot asks: an arm never pushes harder than its muscle, the ring
+//! nerve only ever names one of the eight arms, and a whole ring's effort
+//! always fits in the number that carries it. Building this crate checks the
+//! proofs, so a build that passes means the rules hold for every input, not
+//! just the ones a test tried.
+
+/// The arm beside `arm` around the ring nerve, going clockwise.
+#[total]
+pub fn next_arm(arm: u8) -> u8
+    requires { arm < 8 }
+    ensures { result < 8 }
+{
+    if arm == 7 { 0 } else { arm + 1 }
+}
+
+/// An arm's effort held to what its muscle can give: the smaller of what
+/// was asked and the arm's strength.
+#[total]
+pub fn limit_effort(want: u8, strength: u8) -> u8
+    ensures { result ≡ specs.smaller want strength }
+{
+    if want < strength { want } else { strength }
+}
+
+/// Two neighbouring arms' efforts together, which never overflows.
+#[total]
+pub fn pair_effort(a: u8, b: u8) -> u16
+    ensures { result ≡ a + b }
+{
+    a as u16 + b as u16
+}

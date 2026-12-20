@@ -1,0 +1,24 @@
+# hull.khdl: the Eightfold's living skin, grown rather than drawn.
+#
+# The mantle splits in half, and in half again, until there are eight arms,
+# each half joined to its neighbour by the Ring Nerve, the nerve cord that
+# lets an octopus's arms talk to each other without asking the brain. Each
+# arm then grows a column of suckers, joined end to end by a Sucker Chain,
+# and every sucker asks for a real component: a Chromatophore, the colour
+# cell an octopus uses to change its skin, sturdy enough to survive noise.
+#
+# Change Mantle(8) to Mantle(16) and grow a sixteen-armed ship.
+
+cell Mantle(arms) {
+    when arms > 1 => split Mantle(arms / 2), Mantle(arms / 2) bridge "Ring Nerve"
+    when always   => split Arm(4), Arm(4) bridge "Sucker Chain"
+}
+
+cell Arm(suckers) {
+    when suckers > 1 => split Arm(suckers / 2), Arm(suckers / 2) bridge "Sucker Chain"
+    when always      => base "Chromatophore" min_persistence 0.25 strategy robust
+}
+
+grow Mantle(8)
+
+expect capacity >= 64

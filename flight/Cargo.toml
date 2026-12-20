@@ -1,0 +1,11 @@
+[package]
+name = "eightfold-flight"
+version = "0.1.0"
+edition = "2021"
+description = "Flight core of the Eightfold: eight arms, each a jet, sharing one body"
+
+# Standard library only: the ship builds with no network.
+[dependencies]
+
+[profile.release]
+debug = false
