@@ -1,0 +1,94 @@
+http 200 exit=0 ended=done 13057ms
+cargo test -q --manifest-path flight/Cargo.toml
+
+running 6 tests
+......
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+python -m pytest -q navigator/tests
+......                                                                   [100%]
+6 passed in 1.24s
+cd charter && forge test
+Compiling 2 files with Solc 0.8.28
+Solc 0.8.28 finished in 530.08ms
+Compiler run successful!
+
+Ran 8 tests for test/CrewCharter.t.sol:CrewCharterTest
+[PASS] testABerthHoldsOneCrewmate() (gas: 137381)
+[PASS] testACrewmateHoldsOneBerth() (gas: 135230)
+[PASS] testCrewSignOnToEmptyBerths() (gas: 251113)
+[PASS] testOnlyTheCaptainLogsVoyages() (gas: 32402)
+[PASS] testSteppingDownFreesTheBerth() (gas: 249746)
+[PASS] testTheCaptainAnchorsTodaysVoyage() (gas: 129223)
+[PASS] testTheShipIsNamedAndTheDeployerIsCaptain() (gas: 37251)
+[PASS] testThereAreOnlyEightBerths() (gas: 33818)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 22.57ms (14.91ms CPU time)
+
+Ran 1 test suite in 29.90ms (22.57ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
+kannaka-hdl check hull/hull.khdl
+ok: 2 cell(s), grown Mantle -> 64 leaves, 63 bridges, max depth 6, program fnv1a64:6437d3a73e4bc84e
+test: every part passed
+python navigator/plan.py --out build/waypoints.txt
+council: arm votes 0.98 0.95 0.60 0.39 0.14 0.04 0.18 0.54
+council: course 30.8 degrees, beacon at (70, 42)
+plan: 3 waypoints around 46 asteroids to (42.0, 25.2)
+cargo run --release -q --manifest-path flight/Cargo.toml -- build/waypoints.txt build/flightlog.csv
+flight: 3 waypoints, arrived after 22.5 s at (41.4, 24.9), 60.3 units of ink
+python navigator/report.py build/flightlog.csv
+report: 48.7 m in 22.5 s, 60.3 units of ink, ended 0.67 m from the rendezvous
+report: no asteroid touched
+report: log sealed 0x2628e4a6782b3b15ac1117da6c2a361a2931de1c12018e8511d741f2f760fddc
+cd charter && VOYAGE_HASH=$(cat ../build/voyage.hash) forge test --match-test Anchors -vv
+No files changed, compilation skipped
+
+Ran 1 test for test/CrewCharter.t.sol:CrewCharterTest
+[PASS] testTheCaptainAnchorsTodaysVoyage() (gas: 129223)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.07ms (981.00µs CPU time)
+
+Ran 1 test suite in 9.27ms (2.07ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+kannaka-hdl check hull/hull.khdl
+ok: 2 cell(s), grown Mantle -> 64 leaves, 63 bridges, max depth 6, program fnv1a64:6437d3a73e4bc84e
+kannaka-hdl grow hull/hull.khdl --unresolved stub --emit json -o build/hull.json
+warning: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2) — crystal queries stay unresolved
+resolved against no crystal registry, 10 warning(s)
+  warning: registry unavailable: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2)
+  warning: Arm: no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+expect capacity >= 64 — pass (observed 64)
+3 capability discovery request(s) in plan — publishable to the swarm (ADR-0002 §14)
+wrote build/hull.json
+kannaka-hdl grow hull/hull.khdl --unresolved stub --emit html -o build/hull.html
+warning: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2) — crystal queries stay unresolved
+resolved against no crystal registry, 10 warning(s)
+  warning: registry unavailable: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2)
+  warning: Arm: no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+expect capacity >= 64 — pass (observed 64)
+3 capability discovery request(s) in plan — publishable to the swarm (ADR-0002 §14)
+wrote build/hull.html
+voyage: complete
+
