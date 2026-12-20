@@ -1,0 +1,130 @@
+Rattle on the build machines, 2026-12-20. Two signed runs on the live build runner (one Firecracker microVM
+per run, no network, 4 vCPU / 4 GiB for Rattle jobs). Project files: the builder's Rattle starter and the
+Eightfold at 637c65a. Output as the runner returned it; the last lines are the hashes of the runner's Rattle
+disk, root filesystem and runner program.
+
+=== job rattle-starter-job2.json
+http 200 exit=0 ended=done 78772ms
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (5 packages loaded, 6 targets configured)
+Analyzing: 2 targets (5 packages loaded, 6 targets configured)
+
+INFO: Analyzed 2 targets (168 packages loaded, 6994 targets configured).
+[15 / 22] checking cached actions
+[19 / 22] Checking the typing of //:larger; 0s local
+[20 / 22] checking cached actions
+INFO: Found 2 targets...
+Target //:larger up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/larger.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/larger.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/larger.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/larger.rto
+  bazel-bin/larger.rti
+  bazel-bin/larger.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/larger.tests.theorem
+  bazel-bin/larger.typing
+INFO: Elapsed time: 71.414s, Critical Path: 53.63s
+INFO: 9 processes: 13 action cache hit, 1 internal, 8 local.
+INFO: Build completed successfully, 9 total actions
+
+=== job ef-rattle-make.json
+http 200 exit=0 ended=done 86485ms
+python navigator/plan.py --out build/waypoints.txt
+council: arm votes 0.98 0.95 0.60 0.39 0.14 0.04 0.18 0.54
+council: course 30.8 degrees, beacon at (70, 42)
+plan: 3 waypoints around 46 asteroids to (42.0, 25.2)
+cargo run --release -q --manifest-path flight/Cargo.toml -- build/waypoints.txt build/flightlog.csv
+flight: 3 waypoints, arrived after 22.5 s at (41.4, 24.9), 60.3 units of ink
+python navigator/report.py build/flightlog.csv
+report: 48.7 m in 22.5 s, 60.3 units of ink, ended 0.67 m from the rendezvous
+report: no asteroid touched
+report: log sealed 0x2628e4a6782b3b15ac1117da6c2a361a2931de1c12018e8511d741f2f760fddc
+cd charter && VOYAGE_HASH=$(cat ../build/voyage.hash) forge test --match-test Anchors -vv
+Compiling 2 files with Solc 0.8.28
+Solc 0.8.28 finished in 673.47ms
+Compiler run successful!
+
+Ran 1 test for test/CrewCharter.t.sol:CrewCharterTest
+[PASS] testTheCaptainAnchorsTodaysVoyage() (gas: 129223)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 22.22ms (5.40ms CPU time)
+
+Ran 1 test suite in 39.17ms (22.22ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+kannaka-hdl check hull/hull.khdl
+ok: 2 cell(s), grown Mantle -> 64 leaves, 63 bridges, max depth 6, program fnv1a64:6437d3a73e4bc84e
+kannaka-hdl grow hull/hull.khdl --unresolved stub --emit json -o build/hull.json
+warning: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2) — crystal queries stay unresolved
+resolved against no crystal registry, 10 warning(s)
+  warning: registry unavailable: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2)
+  warning: Arm: no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+expect capacity >= 64 — pass (observed 64)
+3 capability discovery request(s) in plan — publishable to the swarm (ADR-0002 §14)
+wrote build/hull.json
+kannaka-hdl grow hull/hull.khdl --unresolved stub --emit html -o build/hull.html
+warning: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2) — crystal queries stay unresolved
+resolved against no crystal registry, 10 warning(s)
+  warning: registry unavailable: /work/home/.kannaka-crystal/registry.json: No such file or directory (os error 2)
+  warning: Arm: no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Sucker Chain": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+  warning: coupling "Ring Nerve": no provider for domain "crystal" — Memory and Swarm providers arrive with later ADR-0002 phases
+expect capacity >= 64 — pass (observed 64)
+3 capability discovery request(s) in plan — publishable to the swarm (ADR-0002 §14)
+wrote build/hull.html
+bazel build //brain:reflexes
+OpenJDK 64-Bit Server VM warning: Options -Xverify:none and -noverify were deprecated in JDK 13 and will likely be removed in a future release.
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //brain:reflexes (5 packages loaded, 6 targets configured)
+Analyzing: target //brain:reflexes (5 packages loaded, 6 targets configured)
+
+INFO: Analyzed target //brain:reflexes (168 packages loaded, 6992 targets configured).
+[15 / 22] checking cached actions
+[20 / 22] checking cached actions
+INFO: Found 1 target...
+Target //brain:reflexes up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/brain/reflexes.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/brain/reflexes.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/brain/reflexes.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/brain/reflexes.rto
+  bazel-bin/brain/reflexes.rti
+  bazel-bin/brain/reflexes.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/brain/reflexes.tests.theorem
+  bazel-bin/brain/reflexes.typing
+INFO: Elapsed time: 68.425s, Critical Path: 52.33s
+INFO: 9 processes: 13 action cache hit, 1 internal, 8 local.
+INFO: Build completed successfully, 9 total actions
+voyage: complete
+
+=== runner
+4e4fb7ee89259d23e1405010517ad8fe8b00057a89d912df64d88a73cb73b08a  rattle.sqfs
+9f8e1b4ba37ef6da89dd280528b7322140ceb26b0aff866cc52dcca1e2b290e4  rootfs.ext4
+a1a975eb5310a30e11f8c0c03ff91b7c34d6d40519ae4e9c6dd638d40b2206d1  runner.py
