@@ -1,6 +1,6 @@
 # The Eightfold: one voyage, five languages.
 #
-#   make voyage   plan the course, fly it, report, anchor it, grow the hull
+#   make voyage   plan the course, fly it, report, anchor it, grow the hull, prove the brain
 #   make test     every part's own tests
 #
 # Each step prints what it did; the first one that fails stops the voyage.
@@ -10,7 +10,7 @@ BUILD := build
 
 .PHONY: voyage plan fly report charter hull test test-flight test-navigator test-charter brain clean
 
-voyage: plan fly report charter hull
+voyage: plan fly report charter hull brain
 	@echo "voyage: complete"
 
 plan:
@@ -31,7 +31,7 @@ hull:
 	kannaka-hdl grow hull/hull.khdl --unresolved stub --emit json -o $(BUILD)/hull.json
 	kannaka-hdl grow hull/hull.khdl --unresolved stub --emit html -o $(BUILD)/hull.html
 
-test: test-flight test-navigator test-charter
+test: test-flight test-navigator test-charter brain
 	kannaka-hdl check hull/hull.khdl
 	@echo "test: every part passed"
 
@@ -44,10 +44,10 @@ test-navigator:
 test-charter:
 	cd charter && forge test
 
-# The reflexes are proved when the crate builds, from a Bazel module that has
-# Rattle as @rattle (see README.md).
+# The reflexes are proved when the crate builds. MODULE.bazel has Rattle as
+# @rattle where the build machines keep it (see README.md).
 brain:
-	cd brain && bazel build //:reflexes
+	bazel build //brain:reflexes
 
 clean:
 	rm -rf $(BUILD) flight/target charter/build

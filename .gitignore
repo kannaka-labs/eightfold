@@ -5,3 +5,4 @@ charter/out/
 charter/cache/
 __pycache__/
 .pytest_cache/
+bazel-*

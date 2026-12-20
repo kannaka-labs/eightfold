@@ -19,8 +19,8 @@ Press **Run** in the builder: it runs `make` on a Space Child build machine,
 which flies the whole voyage. Type other commands in the terminal:
 
 ```
-make          # the voyage: plan, fly, report, anchor the seal, grow the hull
-make test     # every part's own tests (Rust, Python, Solidity, KHDL)
+make          # the voyage: plan, fly, report, anchor the seal, grow the hull, prove the brain
+make test     # every part's own tests (Rust, Python, Solidity, KHDL, Rattle)
 make plan     # only the course
 ```
 
@@ -29,10 +29,15 @@ Foundry (`forge`) and `kannaka-hdl`.
 
 ## The Rattle part
 
-`brain/` is not built yet: Rattle is not on the build machines. It needs a
-Bazel module with Rattle as `@rattle`; then `make brain` builds the crate,
-and the build is the proof that `limit_effort` never asks an arm for more
-than it can give.
+`make brain` builds the crate in `brain/`, and the build is the proof: that
+`limit_effort` never asks an arm for more than it can give, that the ring
+nerve only names one of the eight arms, and that a pair's effort never
+overflows. Both `make` and `make test` run it.
+
+`MODULE.bazel` finds Rattle where Space Child's build machines keep it, with
+Rattle's libraries already proved, so the brain takes about a minute there.
+Keep it at the top of the project: that is where the proved libraries are
+found. To build elsewhere, point it at your own Rattle checkout.
 
 ## Change it
 
